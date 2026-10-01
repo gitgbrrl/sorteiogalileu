@@ -1,0 +1,32 @@
+import type { Aluno } from '../types';
+
+export const ALUNOS_PADRAO: Aluno[] = [
+  { id: '1', nome: 'Ana Clara', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '2', nome: 'Beatriz Santos', genero: 'menina', cidade: 'Itamoji', presente: true },
+  { id: '3', nome: 'Bruno Oliveira', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '4', nome: 'Caio Fernandes', genero: 'menino', cidade: 'Itamoji', presente: true },
+  { id: '5', nome: 'Carolina Lima', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '6', nome: 'Daniel Ribeiro', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '7', nome: 'Eduardo Martins', genero: 'menino', cidade: 'Itamoji', presente: true },
+  { id: '8', nome: 'Fernanda Rocha', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '9', nome: 'Gabriel Souza', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '10', nome: 'Guilherme Castro', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '11', nome: 'Helena Pires', genero: 'menina', cidade: 'Itamoji', presente: true },
+  { id: '12', nome: 'Igor Ferreira', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '13', nome: 'Isabela Silveira', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '14', nome: 'Joao Pedro', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '15', nome: 'Julia Mendes', genero: 'menina', cidade: 'Itamoji', presente: true },
+  { id: '16', nome: 'Larissa Alves', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '17', nome: 'Leonardo Costa', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '18', nome: 'Lucas Barbosa', genero: 'menino', cidade: 'Itamoji', presente: true },
+  { id: '19', nome: 'Manuela Gomes', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '20', nome: 'Matheus Henrique', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '21', nome: 'Nicolas Dias', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '22', nome: 'Rafaela Moreira', genero: 'menina', cidade: 'Itamoji', presente: true },
+  { id: '23', nome: 'Rodrigo Nunes', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '24', nome: 'Sophia Vieira', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '25', nome: 'Thiago Cardoso', genero: 'menino', cidade: 'Local', presente: true },
+  { id: '26', nome: 'Valentina Campos', genero: 'menina', cidade: 'Local', presente: true },
+  { id: '27', nome: 'Vinicius Ramos', genero: 'menino', cidade: 'Itamoji', presente: true },
+  { id: '28', nome: 'Yasmin Carvalho', genero: 'menina', cidade: 'Local', presente: true }
+];
