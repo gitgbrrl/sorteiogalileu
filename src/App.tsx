@@ -19,23 +19,19 @@ import { SettingsModal } from './components/SettingsModal';
 import confetti from 'canvas-confetti';
 
 export function App() {
-  // Estados principais
   const [alunos, setAlunos] = useState<Aluno[]>(carregarAlunos);
   const [config, setConfig] = useState<ConfiguracaoSorteio>(carregarConfiguracao);
   const [tema, setTema] = useState<'light' | 'dark'>(carregarTema);
   const [abaAtiva, setAbaAtiva] = useState<'alunos' | 'config' | 'resultado'>('alunos');
 
-  // Estados de resultado
   const [grupos, setGrupos] = useState<Grupo[]>([]);
   const [dataHoraSorteio, setDataHoraSorteio] = useState<string>('');
 
-  // Estados dos modais
   const [modalRoletaAberto, setModalRoletaAberto] = useState(false);
   const [passosRoleta, setPassosRoleta] = useState<ReturnType<typeof gerarSequenciaRoleta>>([]);
   const [gruposPreRoleta, setGruposPreRoleta] = useState<Grupo[]>([]);
   const [modalConfigAberto, setModalConfigAberto] = useState(false);
 
-  // Efeito para aplicar tema escuro/claro no elemento HTML
   useEffect(() => {
     const root = document.documentElement;
     if (tema === 'dark') {
@@ -46,7 +42,6 @@ export function App() {
     salvarTema(tema);
   }, [tema]);
 
-  // Persistir alunos e configuração quando mudarem
   const handleAtualizarAlunos = (novosAlunos: Aluno[]) => {
     setAlunos(novosAlunos);
     salvarAlunos(novosAlunos);
@@ -68,10 +63,9 @@ export function App() {
 
   const alunosPresentes = alunos.filter((a) => a.presente);
 
-  // Realizar Sorteio Instantâneo
   const handleSortearInstantaneo = () => {
     if (alunosPresentes.length === 0) {
-      alert('Não há alunos presentes marcados para o sorteio! Clique nos nomes para torná-los presentes.');
+      alert('Não há alunos presentes para o sorteio! Clique em um aluno para torná-lo presente.');
       return;
     }
 
@@ -81,22 +75,19 @@ export function App() {
     setAbaAtiva('resultado');
 
     confetti({
-      particleCount: 80,
-      spread: 70,
+      particleCount: 60,
+      spread: 60,
       origin: { y: 0.6 },
     });
   };
 
-  // Abrir Sorteio com Roleta Animada
   const handleAbrirRoleta = () => {
     if (alunosPresentes.length === 0) {
-      alert('Não há alunos presentes para a roleta! Marque pelo menos um aluno como presente.');
+      alert('Não há alunos presentes para o sorteio!');
       return;
     }
 
-    // Calcula os grupos finais planejados
     const resultado = sortearGrupos(alunos, config);
-    // Gera a sequência de sorteio passo a passo
     const passos = gerarSequenciaRoleta(resultado.grupos, config.ordemRoleta);
 
     setGruposPreRoleta(resultado.grupos);
@@ -104,15 +95,13 @@ export function App() {
     setModalRoletaAberto(true);
   };
 
-  // Finalização da Roleta
   const handleFinalizarRoleta = (gruposFinais: Grupo[]) => {
     setGrupos(gruposFinais);
     setDataHoraSorteio(new Date().toLocaleString('pt-BR'));
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200">
-      {/* Barra de Navegação Superior */}
+    <div className="min-h-screen flex flex-col bg-[#f8fafc] dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-150">
       <Header
         abaAtiva={abaAtiva}
         onMudarAba={setAbaAtiva}
@@ -121,26 +110,25 @@ export function App() {
         onAbrirConfiguracoes={() => setModalConfigAberto(true)}
       />
 
-      {/* Conteúdo Principal */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5">
         {abaAtiva === 'alunos' && (
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                  Lista de Alunos da Turma
+                <h2 className="text-base font-bold text-slate-800 dark:text-white">
+                  Presença da Turma
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Clique no nome do aluno para marcar falta temporária (o nome ficará riscado em vermelho e ele não entrará no sorteio).
+                <p className="text-xs text-slate-400">
+                  Toque em quem faltou para riscar de vermelho.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setAbaAtiva('config')}
-                className="self-start sm:self-auto px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white hover:bg-indigo-700 shadow-md shadow-indigo-600/30 transition-all cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl font-semibold text-xs bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer shadow-xs"
               >
-                Prosseguir para Configurar Grupos →
+                Configurar Sorteio →
               </button>
             </div>
 
@@ -162,7 +150,7 @@ export function App() {
             />
 
             {grupos.length > 0 && (
-              <div className="pt-4">
+              <div className="pt-2">
                 <ResultsView
                   grupos={grupos}
                   dataHora={dataHoraSorteio}
@@ -176,26 +164,7 @@ export function App() {
         )}
 
         {abaAtiva === 'resultado' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                  Grupos Formados
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                  Confira abaixo a divisão dos alunos. Você pode copiar direto para o WhatsApp da sala ou imprimir.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setAbaAtiva('config')}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 transition-colors cursor-pointer"
-              >
-                ← Alterar Regras
-              </button>
-            </div>
-
+          <div className="space-y-3">
             <ResultsView
               grupos={grupos}
               dataHora={dataHoraSorteio}
@@ -207,14 +176,6 @@ export function App() {
         )}
       </main>
 
-      {/* Rodapé */}
-      <footer className="border-t border-slate-200/80 dark:border-slate-800/80 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-        <p>
-          <strong>Sorteador Galileu</strong> — Feito para facilitar a divisão de grupos e dinâmicas de sala de aula.
-        </p>
-      </footer>
-
-      {/* Modal da Roleta Animada */}
       <RouletteModal
         isOpen={modalRoletaAberto}
         onClose={() => {
@@ -227,7 +188,6 @@ export function App() {
         onFinalizarSorteio={handleFinalizarRoleta}
       />
 
-      {/* Modal de Configurações e Tema */}
       <SettingsModal
         isOpen={modalConfigAberto}
         onClose={() => setModalConfigAberto(false)}
