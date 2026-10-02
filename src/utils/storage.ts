@@ -1,7 +1,7 @@
 import type { Aluno, ConfiguracaoSorteio } from '../types';
 import { ALUNOS_PADRAO } from '../data/initialStudents';
 
-const STUDENTS_KEY = 'sorteiogalileu_alunos_v1';
+const STUDENTS_KEY = 'sorteiogalileu_alunos_v2';
 const CONFIG_KEY = 'sorteiogalileu_config_v1';
 const THEME_KEY = 'sorteiogalileu_tema_v1';
 
