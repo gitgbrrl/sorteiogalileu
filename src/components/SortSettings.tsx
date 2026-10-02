@@ -9,7 +9,9 @@ import {
   Disc,
   Minus,
   Plus,
+  CheckCircle2,
 } from 'lucide-react';
+import { calcularDistribuicaoGrupos } from '../utils/sorter';
 
 interface SortSettingsProps {
   config: ConfiguracaoSorteio;
@@ -36,25 +38,17 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
     });
   };
 
-  const gruposEstimados =
-    config.modoDivisao === 'por_quantidade_grupos'
-      ? Math.max(1, Math.min(config.qtdGrupos, totalPresentes))
-      : Math.max(1, Math.ceil(totalPresentes / Math.max(1, config.tamanhoGrupo)));
-
-  const tamanhoEstimado =
-    config.modoDivisao === 'por_quantidade_grupos'
-      ? Math.ceil(totalPresentes / Math.max(1, gruposEstimados))
-      : config.tamanhoGrupo;
+  const dist = calcularDistribuicaoGrupos(totalPresentes, config);
 
   const ePossivelDuplas =
-    tamanhoEstimado === 2 || (config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2);
+    dist.duplas > 0 || (config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2);
 
   const valorAtual =
     config.modoDivisao === 'por_quantidade_grupos' ? config.qtdGrupos : config.tamanhoGrupo;
 
   const alterarValor = (delta: number) => {
     if (config.modoDivisao === 'por_quantidade_grupos') {
-      const novo = Math.max(2, Math.min(12, config.qtdGrupos + delta));
+      const novo = Math.max(2, Math.min(14, config.qtdGrupos + delta));
       handleChange('qtdGrupos', novo);
     } else {
       const novo = Math.max(2, Math.min(10, config.tamanhoGrupo + delta));
@@ -62,14 +56,103 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
     }
   };
 
+  const aplicarAtalho = (tipo: 'duplas' | 'trios' | 'quartetos') => {
+    if (tipo === 'duplas') {
+      onChangeConfig({
+        ...config,
+        modoDivisao: 'por_tamanho_grupo',
+        tamanhoGrupo: 2,
+        evitarAlunoSozinho: true,
+      });
+    } else if (tipo === 'trios') {
+      onChangeConfig({
+        ...config,
+        modoDivisao: 'por_tamanho_grupo',
+        tamanhoGrupo: 3,
+        evitarAlunoSozinho: true,
+      });
+    } else if (tipo === 'quartetos') {
+      onChangeConfig({
+        ...config,
+        modoDivisao: 'por_tamanho_grupo',
+        tamanhoGrupo: 4,
+        evitarAlunoSozinho: true,
+      });
+    }
+  };
+
   return (
     <div className="max-w-3xl mx-auto space-y-6">
+      {/* Banner de Cálculo Automático Inteligente */}
+      <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+          <div>
+            <div className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
+              Divisão Automática Calculada:
+            </div>
+            <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 capitalize">
+              {dist.descricao}
+            </div>
+          </div>
+        </div>
+
+        <div className="text-xs text-indigo-600 dark:text-indigo-400 font-medium sm:text-right">
+          <span>{dist.numGrupos} grupos no total</span>
+          <span className="text-slate-400 ml-1">({totalPresentes} presentes)</span>
+        </div>
+      </div>
+
       {/* Card Principal de Configuração */}
       <div className="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 p-5 sm:p-7 shadow-xs space-y-6">
+        {/* Atalhos Rápidos */}
+        <div>
+          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            Atalhos Populares
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onClick={() => aplicarAtalho('duplas')}
+              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+              }`}
+            >
+              Duplas (2)
+            </button>
+            <button
+              type="button"
+              onClick={() => aplicarAtalho('trios')}
+              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 3
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+              }`}
+            >
+              Trios (3)
+            </button>
+            <button
+              type="button"
+              onClick={() => aplicarAtalho('quartetos')}
+              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+                config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 4
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+              }`}
+            >
+              Quartetos (4)
+            </button>
+          </div>
+        </div>
+
         {/* Alternador de Modo (Segmented Control) */}
         <div>
           <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
-            Como dividir a turma
+            Como definir os grupos
           </div>
           <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">
             <button
@@ -99,23 +182,16 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
           </div>
         </div>
 
-        {/* Ajuste de Quantidade Elegante */}
+        {/* Seletor Numérico com Botões */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50/70 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700/50">
           <div>
             <div className="text-sm font-semibold text-slate-800 dark:text-slate-100">
               {config.modoDivisao === 'por_quantidade_grupos'
-                ? 'Número de Grupos'
+                ? 'Número de Grupos Desejado'
                 : 'Pessoas por Grupo'}
             </div>
             <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Resultará em aproximadamente{' '}
-              <strong className="text-slate-700 dark:text-slate-200">
-                {gruposEstimados} grupos
-              </strong>{' '}
-              de até{' '}
-              <strong className="text-slate-700 dark:text-slate-200">
-                {tamanhoEstimado} alunos
-              </strong>
+              Formará <strong className="text-slate-700 dark:text-slate-200">{dist.numGrupos} grupos</strong> ({dist.descricao})
             </div>
           </div>
 
@@ -136,11 +212,44 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
             <button
               type="button"
               onClick={() => alterarValor(1)}
-              disabled={valorAtual >= Math.min(12, totalPresentes)}
+              disabled={valorAtual >= Math.min(14, totalPresentes)}
               className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>
+          </div>
+        </div>
+
+        {/* Ferramenta Automática para Ímpar (Ex: 6 duplas e 1 trio) */}
+        <div
+          onClick={() => handleChange('evitarAlunoSozinho', !config.evitarAlunoSozinho)}
+          className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+            config.evitarAlunoSozinho
+              ? 'border-indigo-300 dark:border-indigo-600/60 bg-indigo-50/50 dark:bg-indigo-950/20'
+              : 'border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+          }`}
+        >
+          <div className="pr-3">
+            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+              <span>🤝 Ajuste Automático para Ímpar / Sobras</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                Recomendado
+              </span>
+            </div>
+            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              Se o total de alunos for ímpar ao fazer duplas, forma automaticamente 1 trio para <strong>ninguém ficar sozinho</strong> (ex: 6 duplas e 1 trio).
+            </div>
+          </div>
+          <div
+            className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+              config.evitarAlunoSozinho ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'
+            }`}
+          >
+            <div
+              className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+                config.evitarAlunoSozinho ? 'translate-x-4' : 'translate-x-0'
+              }`}
+            />
           </div>
         </div>
 

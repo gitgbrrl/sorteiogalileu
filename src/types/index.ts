@@ -18,6 +18,8 @@ export type ModoSorteio = 'instantaneo' | 'roleta';
 
 export type OrdemRoleta = 'grupo_a_grupo' | 'rodizio';
 
+export type VelocidadeRoleta = 'rapida' | 'normal' | 'lenta';
+
 export interface ConfiguracaoSorteio {
   modoDivisao: ModoDivisao;
   qtdGrupos: number;
@@ -27,6 +29,8 @@ export interface ConfiguracaoSorteio {
   equilibrarGenero: boolean;
   regrasDuplas: RegraDuplas;
   ordemRoleta: OrdemRoleta;
+  evitarAlunoSozinho: boolean; // Se for ímpar ou sobrar 1 aluno, transforma automaticamente em trio (ex: 6 duplas e 1 trio)
+  velocidadeRoleta: VelocidadeRoleta;
 }
 
 export interface Grupo {

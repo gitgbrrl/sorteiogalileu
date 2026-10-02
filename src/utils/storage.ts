@@ -1,8 +1,8 @@
 import type { Aluno, ConfiguracaoSorteio } from '../types';
 import { ALUNOS_PADRAO } from '../data/initialStudents';
 
-const STUDENTS_KEY = 'sorteiogalileu_alunos_v2';
-const CONFIG_KEY = 'sorteiogalileu_config_v1';
+const STUDENTS_KEY = 'sorteiogalileu_alunos_v3';
+const CONFIG_KEY = 'sorteiogalileu_config_v2';
 const THEME_KEY = 'sorteiogalileu_tema_v1';
 
 export const CONFIG_PADRAO: ConfiguracaoSorteio = {
@@ -14,6 +14,8 @@ export const CONFIG_PADRAO: ConfiguracaoSorteio = {
   equilibrarGenero: true,
   regrasDuplas: 'livre',
   ordemRoleta: 'rodizio',
+  evitarAlunoSozinho: true,
+  velocidadeRoleta: 'normal',
 };
 
 export function carregarAlunos(): Aluno[] {

@@ -1,11 +1,14 @@
 import React from 'react';
-import { X, Sun, Moon, Sliders, HelpCircle, RotateCcw } from 'lucide-react';
+import { X, Sun, Moon, Sliders, HelpCircle, RotateCcw, Zap, Gauge, Clock } from 'lucide-react';
+import type { VelocidadeRoleta } from '../types';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
   tema: 'light' | 'dark';
   onMudarTema: (tema: 'light' | 'dark') => void;
+  velocidadeRoleta: VelocidadeRoleta;
+  onMudarVelocidadeRoleta: (velocidade: VelocidadeRoleta) => void;
   onRestaurarConfiguracoes: () => void;
 }
 
@@ -14,6 +17,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClose,
   tema,
   onMudarTema,
+  velocidadeRoleta,
+  onMudarVelocidadeRoleta,
   onRestaurarConfiguracoes,
 }) => {
   if (!isOpen) return null;
@@ -30,13 +35,70 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-6 space-y-6">
+          {/* Velocidade da Roleta */}
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 flex items-center gap-1.5">
+              <Gauge className="w-4 h-4 text-indigo-500" />
+              Velocidade da Roleta
+            </label>
+            <div className="grid grid-cols-3 gap-2.5">
+              <button
+                type="button"
+                onClick={() => onMudarVelocidadeRoleta('rapida')}
+                className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
+                  velocidadeRoleta === 'rapida'
+                    ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-500/20'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                }`}
+              >
+                <div className="w-7 h-7 mx-auto rounded-lg bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 flex items-center justify-center mb-1.5">
+                  <Zap className="w-4 h-4" />
+                </div>
+                <div className="font-bold text-xs">Rápida</div>
+                <div className="text-[10px] text-slate-400">~1.7s por giro</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onMudarVelocidadeRoleta('normal')}
+                className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
+                  velocidadeRoleta === 'normal'
+                    ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-500/20'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                }`}
+              >
+                <div className="w-7 h-7 mx-auto rounded-lg bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 flex items-center justify-center mb-1.5">
+                  <Clock className="w-4 h-4" />
+                </div>
+                <div className="font-bold text-xs">Normal</div>
+                <div className="text-[10px] text-slate-400">~3.5s por giro</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onMudarVelocidadeRoleta('lenta')}
+                className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
+                  velocidadeRoleta === 'lenta'
+                    ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-200 ring-2 ring-indigo-500/20'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                }`}
+              >
+                <div className="w-7 h-7 mx-auto rounded-lg bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 flex items-center justify-center mb-1.5">
+                  <Gauge className="w-4 h-4" />
+                </div>
+                <div className="font-bold text-xs">Lenta</div>
+                <div className="text-[10px] text-slate-400">Suspense (~5.8s)</div>
+              </button>
+            </div>
+          </div>
+
           {/* Seletor de Tema (Claro padrão / Escuro nas configurações) */}
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
@@ -85,23 +147,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 space-y-2 text-xs text-slate-600 dark:text-slate-300">
             <div className="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
               <HelpCircle className="w-4 h-4 text-indigo-500" />
-              Como usar os recursos:
+              Recursos inteligentes:
             </div>
             <ul className="list-disc list-inside space-y-1 text-slate-500 dark:text-slate-400">
               <li>
                 <strong>Falta do aluno:</strong> Clique sobre o aluno na lista; o nome fica riscado em vermelho e ele não entra no sorteio.
               </li>
               <li>
-                <strong>Regra Itamoji:</strong> Marca alunos da outra cidade e junta-os no mesmo grupo para facilitar reuniões extraclasse.
+                <strong>Duplas e Trios (Ímpar):</strong> O sistema calcula automaticamente se sobrar alguém ímpar e forma um trio, para ninguém ficar sozinho.
               </li>
               <li>
-                <strong>Roleta Animada:</strong> Você pode escolher preencher cada grupo inteiro ou girar em rodízio (1 aluno por grupo).
+                <strong>Regra Itamoji:</strong> Junta quem mora em Itamoji no mesmo grupo para facilitar reuniões extraclasse.
               </li>
               <li>
                 <strong>Trocar alunos:</strong> Na tabela de resultados, clique em um aluno e depois em outro para inverter seus grupos.
-              </li>
-              <li>
-                <strong>WhatsApp:</strong> Clique no botão de copiar para gerar uma mensagem formatada e colar direto no chat da turma.
               </li>
             </ul>
           </div>

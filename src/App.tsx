@@ -185,6 +185,7 @@ export function App() {
         passos={passosRoleta}
         gruposIniciais={gruposPreRoleta}
         ordemRoleta={config.ordemRoleta}
+        velocidadeRoleta={config.velocidadeRoleta}
         onFinalizarSorteio={handleFinalizarRoleta}
       />
 
@@ -193,6 +194,10 @@ export function App() {
         onClose={() => setModalConfigAberto(false)}
         tema={tema}
         onMudarTema={handleMudarTema}
+        velocidadeRoleta={config.velocidadeRoleta}
+        onMudarVelocidadeRoleta={(velocidade) =>
+          handleAtualizarConfig({ ...config, velocidadeRoleta: velocidade })
+        }
         onRestaurarConfiguracoes={handleRestaurarConfiguracoes}
       />
     </div>

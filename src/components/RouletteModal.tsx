@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import type { Aluno, Grupo, OrdemRoleta } from '../types';
+import type { Aluno, Grupo, OrdemRoleta, VelocidadeRoleta } from '../types';
 import { RouletteWheel } from './RouletteWheel';
 import confetti from 'canvas-confetti';
 import { audioManager } from '../utils/audio';
@@ -13,6 +13,7 @@ import {
   Pause,
   Award,
   Layers,
+  Gauge,
 } from 'lucide-react';
 import type { PassoRoleta } from '../utils/sorter';
 
@@ -22,6 +23,7 @@ interface RouletteModalProps {
   passos: PassoRoleta[];
   gruposIniciais: Grupo[];
   ordemRoleta: OrdemRoleta;
+  velocidadeRoleta?: VelocidadeRoleta;
   onFinalizarSorteio: (gruposCompletos: Grupo[]) => void;
 }
 
@@ -31,9 +33,9 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
   passos,
   gruposIniciais,
   ordemRoleta,
+  velocidadeRoleta = 'normal',
   onFinalizarSorteio,
 }) => {
-  // Estado dos grupos em construção visual
   const [gruposAtuais, setGruposAtuais] = useState<Grupo[]>([]);
   const [indicePassoAtual, setIndicePassoAtual] = useState(0);
   const [girando, setGirando] = useState(false);
@@ -44,19 +46,16 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
     grupoId: number;
   } | null>(null);
 
-  // Pool de alunos ainda não sorteados para exibir na roleta
   const [alunosRestantes, setAlunosRestantes] = useState<Aluno[]>([]);
 
   const autoPlayRef = useRef(false);
   autoPlayRef.current = autoPlay;
 
-  // Inicializa o estado quando o modal abre
   useEffect(() => {
     if (isOpen) {
-      // Cria cópia vazia dos grupos para preencher gradualmente
       const gruposVazios = gruposIniciais.map((g) => ({
         ...g,
-        alunos: [],
+        alunos: [] as Aluno[],
       }));
       setGruposAtuais(gruposVazios);
       setIndicePassoAtual(0);
@@ -64,7 +63,6 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
       setAutoPlay(false);
       setUltimoSorteado(null);
 
-      // Alunos que ainda vão ser sorteados
       const listaAlunos = passos.map((p) => p.aluno);
       setAlunosRestantes(listaAlunos);
     }
@@ -75,18 +73,15 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
   const passoAtual = passos[indicePassoAtual];
   const finalizado = indicePassoAtual >= passos.length;
 
-  // Iniciar giro para o próximo aluno
   const dispararGiro = () => {
     if (girando || finalizado) return;
     setGirando(true);
   };
 
-  // Quando o ponteiro da roleta para
   const handleGiroCompleto = () => {
     setGirando(false);
     if (!passoAtual) return;
 
-    // Toca som festivo e solta confetti suave
     audioManager.playWin();
     confetti({
       particleCount: 40,
@@ -94,14 +89,12 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
       origin: { y: 0.6 },
     });
 
-    // Atualiza o último sorteado
     setUltimoSorteado({
       aluno: passoAtual.aluno,
       grupoNome: passoAtual.grupoNome,
       grupoId: passoAtual.grupoId,
     });
 
-    // Insere o aluno no grupo correspondente
     const novosGrupos = gruposAtuais.map((g) => {
       if (g.id === passoAtual.grupoId) {
         return {
@@ -113,17 +106,14 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
     });
     setGruposAtuais(novosGrupos);
 
-    // Remove aluno da roleta
     setAlunosRestantes((prev) => prev.filter((a) => a.id !== passoAtual.aluno.id));
 
     const proximoIndice = indicePassoAtual + 1;
     setIndicePassoAtual(proximoIndice);
 
-    // Se completou todos os alunos
     if (proximoIndice >= passos.length) {
       setAutoPlay(false);
       onFinalizarSorteio(novosGrupos);
-      // Grande celebração de confetti
       confetti({
         particleCount: 150,
         spread: 100,
@@ -132,22 +122,20 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
       return;
     }
 
-    // Se estiver no modo automático, agenda o próximo giro
     if (autoPlayRef.current) {
+      const delay = velocidadeRoleta === 'rapida' ? 650 : velocidadeRoleta === 'lenta' ? 1800 : 1100;
       setTimeout(() => {
         if (autoPlayRef.current) {
           setGirando(true);
         }
-      }, 1200);
+      }, delay);
     }
   };
 
-  // Preencher todos imediatamente (pular animação)
   const handlePreencherTudo = () => {
     setAutoPlay(false);
     setGirando(false);
 
-    // Reconstrói grupos completos a partir de todos os passos
     const gruposCompletos = gruposIniciais.map((g) => ({
       ...g,
       alunos: [] as Aluno[],
@@ -204,7 +192,12 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
                     : 'Modo: Rodízio (1 de cada grupo por vez)'}
                 </span>
                 <span>•</span>
-                <span>{passos.length - indicePassoAtual} alunos restantes</span>
+                <span className="inline-flex items-center gap-1 capitalize">
+                  <Gauge className="w-3 h-3 text-amber-500" />
+                  Velocidade: {velocidadeRoleta}
+                </span>
+                <span>•</span>
+                <span>{passos.length - indicePassoAtual} restantes</span>
               </p>
             </div>
           </div>
@@ -248,6 +241,7 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
                 girando={girando}
                 onGiroCompleto={handleGiroCompleto}
                 tamanho={320}
+                velocidade={velocidadeRoleta}
               />
             </div>
 
@@ -358,7 +352,6 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
                       </span>
                     </div>
 
-                    {/* Lista de Alunos já sorteados neste grupo */}
                     <div className="space-y-1.5 min-h-[90px]">
                       {grupo.alunos.length === 0 ? (
                         <div className="h-full flex items-center justify-center text-xs text-slate-400 italic py-4">

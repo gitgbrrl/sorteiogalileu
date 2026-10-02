@@ -19,18 +19,10 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/80 transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-        {/* Marca limpa */}
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-xs">
-            G
-          </div>
-          <div>
-            <h1 className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-              Sorteador Galileu
-            </h1>
-            <span className="text-[10px] text-slate-400 font-medium">Turma</span>
-          </div>
-        </div>
+        {/* Título Limpo sem ícones */}
+        <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+          Sorteio Galileu
+        </h1>
 
         {/* Abas Minimalistas */}
         <nav className="flex items-center gap-1 bg-slate-100/80 dark:bg-slate-800/80 p-1 rounded-xl text-xs font-medium">

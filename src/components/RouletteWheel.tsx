@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from 'react';
-import type { Aluno } from '../types';
+import type { Aluno, VelocidadeRoleta } from '../types';
 import { audioManager } from '../utils/audio';
 
 interface RouletteWheelProps {
@@ -8,6 +8,7 @@ interface RouletteWheelProps {
   girando: boolean;
   onGiroCompleto: () => void;
   tamanho?: number;
+  velocidade?: VelocidadeRoleta;
 }
 
 const CORES_FATIAS = [
@@ -29,6 +30,7 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
   girando,
   onGiroCompleto,
   tamanho = 380,
+  velocidade = 'normal',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const anguloRef = useRef<number>(0);
@@ -49,7 +51,6 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     ctx.clearRect(0, 0, tamanho, tamanho);
 
     if (alunos.length === 0) {
-      // Estado vazio ou finalizado
       ctx.beginPath();
       ctx.arc(centroX, centroY, raio, 0, 2 * Math.PI);
       ctx.fillStyle = '#e2e8f0';
@@ -85,16 +86,13 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.arc(centroX, centroY, raio, inicioFatia, fimFatia);
       ctx.closePath();
 
-      // Cor da fatia
       ctx.fillStyle = CORES_FATIAS[i % CORES_FATIAS.length];
       ctx.fill();
 
-      // Linha divisória
       ctx.lineWidth = 2;
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
 
-      // Texto do nome do aluno na fatia
       ctx.save();
       ctx.translate(centroX, centroY);
       ctx.rotate(inicioFatia + anguloPorFatia / 2);
@@ -103,7 +101,6 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.fillStyle = '#ffffff';
       ctx.font = alunos.length > 20 ? 'bold 10px sans-serif' : 'bold 12px sans-serif';
 
-      // Abrevia se for muito longo
       let nomeExibido = aluno.nome;
       if (nomeExibido.length > 14) {
         nomeExibido = nomeExibido.substring(0, 12) + '...';
@@ -128,14 +125,12 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     ctx.fill();
   };
 
-  // Efeito para desenhar quando parado
   useEffect(() => {
     if (!girando) {
       desenhar(anguloRef.current);
     }
   }, [alunos, tamanho]);
 
-  // Efeito da animação de giro
   useEffect(() => {
     if (!girando || !alunoAlvo || alunos.length === 0) return;
 
@@ -147,17 +142,22 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
 
     const anguloPorFatia = (2 * Math.PI) / alunos.length;
 
-    // No topo (ponteiro em 270 graus / 3PI/2 radianos ou -PI/2)
-    // O ponteiro fica no topo (3 * PI / 2)
-    // Ângulo onde o centro da fatia coincide com o ponteiro:
-    // (anguloAtual + indiceAlvo * anguloPorFatia + anguloPorFatia / 2) % 2PI = 3*PI/2
     const anguloCentroFatia = indiceAlvo * anguloPorFatia + anguloPorFatia / 2;
     const anguloPonteiro = (3 * Math.PI) / 2;
 
-    const voltasExtras = 5 + Math.floor(Math.random() * 3); // 5 a 7 voltas completas
+    let duracaoMs = 3500;
+    let voltasExtras = 5 + Math.floor(Math.random() * 2);
+
+    if (velocidade === 'rapida') {
+      duracaoMs = 1700;
+      voltasExtras = 3 + Math.floor(Math.random() * 2);
+    } else if (velocidade === 'lenta') {
+      duracaoMs = 5800;
+      voltasExtras = 8 + Math.floor(Math.random() * 2);
+    }
+
     const anguloFinalDesejado = anguloPonteiro - anguloCentroFatia;
 
-    // Normaliza para que o movimento seja sempre contínuo para frente
     const anguloBase = anguloRef.current % (2 * Math.PI);
     let delta = (anguloFinalDesejado - anguloBase) % (2 * Math.PI);
     if (delta < 0) delta += 2 * Math.PI;
@@ -165,10 +165,8 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     const anguloInicial = anguloRef.current;
     const anguloTotal = anguloInicial + voltasExtras * 2 * Math.PI + delta;
 
-    const duracaoMs = 3800; // 3.8s de giro dramático
     const inicioTempo = performance.now();
 
-    // Função de desaceleração suave (Ease Out Quart / Quint)
     const easeOutQuart = (x: number): number => {
       return 1 - Math.pow(1 - x, 4);
     };
@@ -182,7 +180,6 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       anguloRef.current = novoAngulo;
       desenhar(novoAngulo);
 
-      // Calcula segmento atual no ponteiro para tocar o tick mecânico
       const anguloRelativo = ((3 * Math.PI) / 2 - novoAngulo) % (2 * Math.PI);
       const normalizado = anguloRelativo < 0 ? anguloRelativo + 2 * Math.PI : anguloRelativo;
       const segmentoAtual = Math.floor(normalizado / anguloPorFatia);
@@ -195,7 +192,6 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       if (progresso < 1) {
         animFrameRef.current = requestAnimationFrame(animar);
       } else {
-        // Finalizado
         onGiroCompleto();
       }
     };
@@ -207,16 +203,14 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
         cancelAnimationFrame(animFrameRef.current);
       }
     };
-  }, [girando, alunoAlvo]);
+  }, [girando, alunoAlvo, velocidade]);
 
   return (
     <div className="relative flex flex-col items-center justify-center">
-      {/* Ponteiro Triangular no topo apontando para baixo */}
       <div className="absolute top-0 z-20 -mt-1 drop-shadow-md">
         <div className="w-0 h-0 border-x-12 border-x-transparent border-t-20 border-t-amber-500 border-b-0 filter drop-shadow-sm" />
       </div>
 
-      {/* Canvas da Roleta */}
       <canvas
         ref={canvasRef}
         width={tamanho}
