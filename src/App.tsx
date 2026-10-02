@@ -110,23 +110,23 @@ export function App() {
         onAbrirConfiguracoes={() => setModalConfigAberto(true)}
       />
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
         {abaAtiva === 'alunos' && (
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-slate-800 dark:text-white">
+                <h2 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-white">
                   Presença da Turma
                 </h2>
-                <p className="text-xs text-slate-400">
-                  Toque em quem faltou para riscar de vermelho.
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                  Clique no nome do aluno para marcar falta temporária (riscado em vermelho).
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setAbaAtiva('config')}
-                className="px-3.5 py-1.5 rounded-xl font-semibold text-xs bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer shadow-xs"
+                className="px-4 py-2.5 rounded-xl font-bold text-sm bg-indigo-600 text-white hover:bg-indigo-700 transition-all cursor-pointer shadow-sm self-start sm:self-auto"
               >
                 Configurar Sorteio →
               </button>

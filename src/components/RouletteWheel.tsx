@@ -77,6 +77,13 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     ctx.restore();
 
     // Desenha as fatias
+    const fontSize = tamanho >= 480
+      ? (alunos.length > 20 ? 'bold 13px sans-serif' : alunos.length > 12 ? 'bold 15px sans-serif' : 'bold 17px sans-serif')
+      : (alunos.length > 20 ? 'bold 10px sans-serif' : 'bold 12px sans-serif');
+
+    const maxChars = tamanho >= 480 ? 18 : 13;
+    const paddingBorda = tamanho >= 480 ? 22 : 16;
+
     alunos.forEach((aluno, i) => {
       const inicioFatia = anguloAtual + i * anguloPorFatia;
       const fimFatia = inicioFatia + anguloPorFatia;
@@ -89,7 +96,7 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.fillStyle = CORES_FATIAS[i % CORES_FATIAS.length];
       ctx.fill();
 
-      ctx.lineWidth = 2;
+      ctx.lineWidth = tamanho >= 480 ? 2.5 : 2;
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
 
@@ -99,28 +106,31 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#ffffff';
-      ctx.font = alunos.length > 20 ? 'bold 10px sans-serif' : 'bold 12px sans-serif';
+      ctx.font = fontSize;
 
       let nomeExibido = aluno.nome;
-      if (nomeExibido.length > 14) {
-        nomeExibido = nomeExibido.substring(0, 12) + '...';
+      if (nomeExibido.length > maxChars) {
+        nomeExibido = nomeExibido.substring(0, maxChars - 2) + '...';
       }
-      ctx.fillText(nomeExibido, raio - 16, 0);
+      ctx.fillText(nomeExibido, raio - paddingBorda, 0);
       ctx.restore();
     });
 
     // Círculo central decorativo
+    const raioCentroMaior = tamanho >= 480 ? 38 : 28;
+    const raioCentroMenor = tamanho >= 480 ? 14 : 10;
+
     ctx.beginPath();
-    ctx.arc(centroX, centroY, 28, 0, 2 * Math.PI);
+    ctx.arc(centroX, centroY, raioCentroMaior, 0, 2 * Math.PI);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
-    ctx.lineWidth = 4;
+    ctx.lineWidth = tamanho >= 480 ? 5 : 4;
     ctx.strokeStyle = '#6366f1';
     ctx.stroke();
 
     // Ponto central
     ctx.beginPath();
-    ctx.arc(centroX, centroY, 10, 0, 2 * Math.PI);
+    ctx.arc(centroX, centroY, raioCentroMenor, 0, 2 * Math.PI);
     ctx.fillStyle = '#4f46e5';
     ctx.fill();
   };
@@ -208,14 +218,20 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
   return (
     <div className="relative flex flex-col items-center justify-center">
       <div className="absolute top-0 z-20 -mt-1 drop-shadow-md">
-        <div className="w-0 h-0 border-x-12 border-x-transparent border-t-20 border-t-amber-500 border-b-0 filter drop-shadow-sm" />
+        <div
+          className={`w-0 h-0 border-x-transparent border-b-0 filter drop-shadow-sm ${
+            tamanho >= 480
+              ? 'border-x-[18px] border-t-[30px] border-t-amber-500'
+              : 'border-x-12 border-t-20 border-t-amber-500'
+          }`}
+        />
       </div>
 
       <canvas
         ref={canvasRef}
         width={tamanho}
         height={tamanho}
-        className="rounded-full shadow-lg"
+        className="rounded-full shadow-xl transition-all"
       />
     </div>
   );

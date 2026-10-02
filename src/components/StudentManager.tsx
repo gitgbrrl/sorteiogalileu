@@ -105,18 +105,18 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
   }, [alunos, busca, filtro]);
 
   return (
-    <div className="space-y-4">
-      {/* Barra de Filtros e Ações Limpa */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
-        {/* Pílulas de filtro inteligentes e integradas com contadores */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs scrollbar-none">
+    <div className="space-y-5">
+      {/* Barra de Filtros e Ações */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pt-1">
+        {/* Pílulas de filtro com contadores */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm scrollbar-none">
           <button
             type="button"
             onClick={() => setFiltro('todos')}
-            className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer ${
               filtro === 'todos'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 hover:border-slate-300'
+                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-300'
             }`}
           >
             Todos ({stats.total})
@@ -125,13 +125,13 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
           <button
             type="button"
             onClick={() => setFiltro('presentes')}
-            className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               filtro === 'presentes'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 hover:border-emerald-300'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-300'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
             Presentes ({stats.presentes})
           </button>
 
@@ -139,13 +139,13 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
             <button
               type="button"
               onClick={() => setFiltro('faltantes')}
-              className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                 filtro === 'faltantes'
-                  ? 'bg-red-600 text-white shadow-xs'
+                  ? 'bg-red-600 text-white shadow-sm'
                   : 'bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-50/50'
               }`}
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <span className="w-2 h-2 rounded-full bg-red-500" />
               Faltaram ({stats.faltantes})
             </button>
           )}
@@ -153,53 +153,53 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
           <button
             type="button"
             onClick={() => setFiltro('itamoji')}
-            className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               filtro === 'itamoji'
-                ? 'bg-amber-600 text-white shadow-xs'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 hover:border-amber-300'
+                ? 'bg-amber-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-300'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            <span className="w-2 h-2 rounded-full bg-amber-500" />
             Itamoji ({stats.itamoji})
           </button>
 
           <button
             type="button"
             onClick={() => setFiltro('meninas')}
-            className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               filtro === 'meninas'
-                ? 'bg-pink-600 text-white shadow-xs'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 hover:border-pink-300'
+                ? 'bg-pink-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-pink-300'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+            <span className="w-2 h-2 rounded-full bg-pink-400" />
             Meninas ({stats.meninas})
           </button>
 
           <button
             type="button"
             onClick={() => setFiltro('meninos')}
-            className={`px-3 py-1.5 rounded-full font-medium transition-colors whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
               filtro === 'meninos'
-                ? 'bg-sky-600 text-white shadow-xs'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700 hover:border-sky-300'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-300'
             }`}
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+            <span className="w-2 h-2 rounded-full bg-sky-400" />
             Meninos ({stats.meninos})
           </button>
         </div>
 
         {/* Busca e Ações Rápidas */}
-        <div className="flex items-center gap-2">
-          <div className="relative flex-1 md:w-56">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        <div className="flex items-center gap-2.5">
+          <div className="relative flex-1 md:w-64">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Buscar aluno..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-1 focus:ring-indigo-500"
+              className="w-full pl-9 pr-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
             />
           </div>
 
@@ -207,10 +207,10 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
             <button
               type="button"
               onClick={handleMarcarTodosPresentes}
-              className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-600 hover:border-emerald-300 transition-colors text-xs font-medium flex items-center gap-1"
+              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 hover:border-emerald-300 transition-colors text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
               title="Restaurar presença de todos"
             >
-              <CheckCheck className="w-3.5 h-3.5 text-emerald-500" />
+              <CheckCheck className="w-4 h-4 text-emerald-500" />
               <span className="hidden sm:inline">Todos Presentes</span>
             </button>
           )}
@@ -221,42 +221,42 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
               setAlunoEditando(null);
               setModalAlunoAberto(true);
             }}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
           >
-            <UserPlus className="w-3.5 h-3.5" />
+            <UserPlus className="w-4 h-4" />
             <span>Adicionar</span>
           </button>
 
           <button
             type="button"
             onClick={() => setModalImportAberto(true)}
-            className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs"
             title="Importar lista colada"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <FileText className="w-4 h-4" />
           </button>
 
           <button
             type="button"
             onClick={handleRestaurarPadrao}
-            className="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs"
             title="Restaurar lista original da turma"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
+            <RotateCcw className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* Grid de Alunos Limpo e Visualmente Confortável */}
+      {/* Grid de Alunos */}
       {alunosFiltrados.length === 0 ? (
-        <div className="text-center py-12 bg-white dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
-          <Users className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="text-center py-12 bg-white dark:bg-slate-800/40 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+          <Users className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Nenhum aluno encontrado para esse filtro.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
           {alunosFiltrados.map((aluno) => (
             <StudentCard
               key={aluno.id}

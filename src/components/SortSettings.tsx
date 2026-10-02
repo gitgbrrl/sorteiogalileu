@@ -84,42 +84,44 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Banner de Cálculo Automático Inteligente */}
-      <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-            <CheckCircle2 className="w-4 h-4" />
+      <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-900/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-xs font-bold text-indigo-950 dark:text-indigo-200">
+            <div className="text-xs sm:text-sm font-bold text-indigo-950 dark:text-indigo-200">
               Divisão Automática Calculada:
             </div>
-            <div className="text-sm font-semibold text-indigo-700 dark:text-indigo-300 capitalize">
+            <div className="text-base sm:text-lg font-bold text-indigo-700 dark:text-indigo-300 capitalize">
               {dist.descricao}
             </div>
           </div>
         </div>
 
-        <div className="text-xs text-indigo-600 dark:text-indigo-400 font-medium sm:text-right">
+        <div className="text-sm text-indigo-700 dark:text-indigo-300 font-bold sm:text-right">
           <span>{dist.numGrupos} grupos no total</span>
-          <span className="text-slate-400 ml-1">({totalPresentes} presentes)</span>
+          <span className="text-slate-400 dark:text-slate-500 ml-1.5 font-normal">
+            ({totalPresentes} presentes)
+          </span>
         </div>
       </div>
 
       {/* Card Principal de Configuração */}
-      <div className="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 p-5 sm:p-7 shadow-xs space-y-6">
+      <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8 shadow-xs space-y-7">
         {/* Atalhos Rápidos */}
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-2.5">
             Atalhos Populares
           </div>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => aplicarAtalho('duplas')}
-              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              className={`py-3 px-4 rounded-2xl border text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2
-                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/30'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
               }`}
             >
               Duplas (2)
@@ -127,10 +129,10 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
             <button
               type="button"
               onClick={() => aplicarAtalho('trios')}
-              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              className={`py-3 px-4 rounded-2xl border text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 3
-                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/30'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
               }`}
             >
               Trios (3)
@@ -138,10 +140,10 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
             <button
               type="button"
               onClick={() => aplicarAtalho('quartetos')}
-              className={`py-2 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
+              className={`py-3 px-4 rounded-2xl border text-sm sm:text-base font-bold transition-all cursor-pointer ${
                 config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 4
-                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300'
-                  : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'
+                  ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/30'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/60'
               }`}
             >
               Quartetos (4)
@@ -149,63 +151,63 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
           </div>
         </div>
 
-        {/* Alternador de Modo (Segmented Control) */}
+        {/* Alternador de Modo */}
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-2.5">
             Como definir os grupos
           </div>
-          <div className="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-900 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <div className="grid grid-cols-2 p-1.5 bg-slate-100 dark:bg-slate-900 rounded-2xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
             <button
               type="button"
               onClick={() => handleChange('modoDivisao', 'por_quantidade_grupos')}
-              className={`flex items-center justify-center gap-2 py-2.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-3 rounded-xl transition-all cursor-pointer ${
                 config.modoDivisao === 'por_quantidade_grupos'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
                   : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Grid className="w-3.5 h-3.5" />
+              <Grid className="w-4 h-4" />
               Por Quantidade de Grupos
             </button>
             <button
               type="button"
               onClick={() => handleChange('modoDivisao', 'por_tamanho_grupo')}
-              className={`flex items-center justify-center gap-2 py-2.5 rounded-lg transition-all cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-3 rounded-xl transition-all cursor-pointer ${
                 config.modoDivisao === 'por_tamanho_grupo'
-                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  ? 'bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm'
                   : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
-              <Users className="w-3.5 h-3.5" />
+              <Users className="w-4 h-4" />
               Por Alunos por Grupo
             </button>
           </div>
         </div>
 
         {/* Seletor Numérico com Botões */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-slate-50/70 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700/50">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700/60">
           <div>
-            <div className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+            <div className="text-base font-bold text-slate-800 dark:text-slate-100">
               {config.modoDivisao === 'por_quantidade_grupos'
                 ? 'Número de Grupos Desejado'
                 : 'Pessoas por Grupo'}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Formará <strong className="text-slate-700 dark:text-slate-200">{dist.numGrupos} grupos</strong> ({dist.descricao})
+            <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Formará <strong className="text-slate-800 dark:text-slate-100">{dist.numGrupos} grupos</strong> ({dist.descricao})
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3.5">
             <button
               type="button"
               onClick={() => alterarValor(-1)}
               disabled={valorAtual <= 2}
-              className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors cursor-pointer shadow-xs"
             >
-              <Minus className="w-4 h-4" />
+              <Minus className="w-5 h-5" />
             </button>
 
-            <span className="w-14 text-center text-xl font-bold text-indigo-600 dark:text-indigo-400">
+            <span className="w-16 text-center text-2xl sm:text-3xl font-black text-indigo-600 dark:text-indigo-400">
               {valorAtual}
             </span>
 
@@ -213,80 +215,80 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
               type="button"
               onClick={() => alterarValor(1)}
               disabled={valorAtual >= Math.min(14, totalPresentes)}
-              className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-40 transition-colors cursor-pointer shadow-xs"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Ferramenta Automática para Ímpar (Ex: 6 duplas e 1 trio) */}
+        {/* Ferramenta Automática para Ímpar */}
         <div
           onClick={() => handleChange('evitarAlunoSozinho', !config.evitarAlunoSozinho)}
-          className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+          className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${
             config.evitarAlunoSozinho
-              ? 'border-indigo-300 dark:border-indigo-600/60 bg-indigo-50/50 dark:bg-indigo-950/20'
-              : 'border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+              ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/30'
+              : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'
           }`}
         >
           <div className="pr-3">
-            <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+            <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
               <span>🤝 Ajuste Automático para Ímpar / Sobras</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                Recomendado
+              <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                Ativo
               </span>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
               Se o total de alunos for ímpar ao fazer duplas, forma automaticamente 1 trio para <strong>ninguém ficar sozinho</strong> (ex: 6 duplas e 1 trio).
             </div>
           </div>
           <div
-            className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+            className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
               config.evitarAlunoSozinho ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-700'
             }`}
           >
             <div
-              className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
-                config.evitarAlunoSozinho ? 'translate-x-4' : 'translate-x-0'
+              className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                config.evitarAlunoSozinho ? 'translate-x-5' : 'translate-x-0'
               }`}
             />
           </div>
         </div>
 
-        {/* Regras Especiais em Formato de Switches Limpos */}
-        <div className="space-y-3">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+        {/* Regras Especiais em Switches */}
+        <div className="space-y-3.5">
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-indigo-500" />
             Regras de Agrupamento
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Isolar Itamoji */}
             <div
               onClick={() => handleChange('isolarItamoji', !config.isolarItamoji)}
-              className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+              className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                 config.isolarItamoji
-                  ? 'border-amber-300 dark:border-amber-600/60 bg-amber-50/50 dark:bg-amber-950/20'
-                  : 'border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                  ? 'border-amber-400 dark:border-amber-600 bg-amber-50/70 dark:bg-amber-950/30'
+                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'
               }`}
             >
               <div className="pr-2">
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-amber-500" />
+                <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-amber-500" />
                   Isolar Alunos de Itamoji
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Junta a turma de Itamoji no mesmo grupo
                 </div>
               </div>
               <div
-                className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+                className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
                   config.isolarItamoji ? 'bg-amber-500' : 'bg-slate-200 dark:bg-slate-700'
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
-                    config.isolarItamoji ? 'translate-x-4' : 'translate-x-0'
+                  className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                    config.isolarItamoji ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </div>
@@ -295,29 +297,29 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
             {/* Separar Meninas */}
             <div
               onClick={() => handleChange('isolarMeninas', !config.isolarMeninas)}
-              className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+              className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                 config.isolarMeninas
-                  ? 'border-pink-300 dark:border-pink-600/60 bg-pink-50/50 dark:bg-pink-950/20'
-                  : 'border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                  ? 'border-pink-400 dark:border-pink-600 bg-pink-50/70 dark:bg-pink-950/30'
+                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'
               }`}
             >
               <div className="pr-2">
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                  <span className="text-pink-500 font-bold text-xs">👧</span>
+                <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                  <span className="text-pink-500 font-bold text-sm">👧</span>
                   Grupo Só de Meninas
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Cria grupo exclusivo feminino
                 </div>
               </div>
               <div
-                className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+                className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
                   config.isolarMeninas ? 'bg-pink-500' : 'bg-slate-200 dark:bg-slate-700'
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
-                    config.isolarMeninas ? 'translate-x-4' : 'translate-x-0'
+                  className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                    config.isolarMeninas ? 'translate-x-5' : 'translate-x-0'
                   }`}
                 />
               </div>
@@ -330,33 +332,33 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
                   handleChange('equilibrarGenero', !config.equilibrarGenero);
                 }
               }}
-              className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+              className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                 config.isolarMeninas ? 'opacity-40 pointer-events-none' : ''
               } ${
                 config.equilibrarGenero && !config.isolarMeninas
-                  ? 'border-indigo-300 dark:border-indigo-600/60 bg-indigo-50/50 dark:bg-indigo-950/20'
-                  : 'border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                  ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/30'
+                  : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50'
               }`}
             >
               <div className="pr-2">
-                <div className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
                   Equilibrar Meninos e Meninas
                 </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                   Distribui proporções iguais entre grupos
                 </div>
               </div>
               <div
-                className={`w-9 h-5 rounded-full p-0.5 transition-colors shrink-0 ${
+                className={`w-11 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
                   config.equilibrarGenero && !config.isolarMeninas
                     ? 'bg-indigo-600'
                     : 'bg-slate-200 dark:bg-slate-700'
                 }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${
+                  className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
                     config.equilibrarGenero && !config.isolarMeninas
-                      ? 'translate-x-4'
+                      ? 'translate-x-5'
                       : 'translate-x-0'
                   }`}
                 />
@@ -365,17 +367,17 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
 
             {/* Regras para Duplas */}
             <div
-              className={`p-3 rounded-xl border border-slate-200/80 dark:border-slate-700/60 flex flex-col justify-center ${
+              className={`p-4 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col justify-center ${
                 ePossivelDuplas ? 'opacity-100' : 'opacity-40 pointer-events-none'
               }`}
             >
-              <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1">
+              <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 mb-1.5">
                 Regra para Duplas
               </div>
               <select
                 value={config.regrasDuplas}
                 onChange={(e) => handleChange('regrasDuplas', e.target.value as RegraDuplas)}
-                className="w-full text-xs py-1 px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                className="w-full text-xs sm:text-sm py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold"
               >
                 <option value="livre">Qualquer gênero (Livre)</option>
                 <option value="mesmo_genero">Mesmo gênero (M+M / F+F)</option>
@@ -386,17 +388,17 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
         </div>
 
         {/* Ordem da Roleta */}
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-700/50">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-700">
+          <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 mb-2.5">
             Ao girar a roleta
           </div>
-          <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="grid grid-cols-2 gap-3 text-xs sm:text-sm">
             <button
               type="button"
               onClick={() => handleChange('ordemRoleta', 'rodizio')}
-              className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
+              className={`py-2.5 px-3.5 rounded-xl border text-center transition-all cursor-pointer font-bold ${
                 config.ordemRoleta === 'rodizio'
-                  ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 font-semibold'
+                  ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20'
                   : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
               }`}
             >
@@ -405,9 +407,9 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
             <button
               type="button"
               onClick={() => handleChange('ordemRoleta', 'grupo_a_grupo')}
-              className={`py-2 px-3 rounded-xl border text-center transition-all cursor-pointer ${
+              className={`py-2.5 px-3.5 rounded-xl border text-center transition-all cursor-pointer font-bold ${
                 config.ordemRoleta === 'grupo_a_grupo'
-                  ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30 text-indigo-700 dark:text-indigo-300 font-semibold'
+                  ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 ring-2 ring-indigo-500/20'
                   : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50'
               }`}
             >
@@ -417,15 +419,15 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
         </div>
       </div>
 
-      {/* Botões de Ação Principais e Confortáveis */}
-      <div className="flex flex-col sm:flex-row items-center gap-3">
+      {/* Botões de Ação Principais */}
+      <div className="flex flex-col sm:flex-row items-center gap-3.5 pt-2">
         <button
           type="button"
           onClick={onSortearInstantaneo}
           disabled={totalPresentes === 0}
-          className="w-full sm:w-1/2 py-3 px-4 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/70 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
+          className="w-full sm:w-1/2 py-4 px-5 rounded-2xl font-bold text-base text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-sm flex items-center justify-center gap-2.5 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
         >
-          <Shuffle className="w-4 h-4 text-slate-500" />
+          <Shuffle className="w-5 h-5 text-slate-500" />
           Sorteio Rápido
         </button>
 
@@ -433,9 +435,9 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
           type="button"
           onClick={onAbrirRoleta}
           disabled={totalPresentes === 0}
-          className="w-full sm:w-1/2 py-3 px-4 rounded-xl font-semibold text-sm text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
+          className="w-full sm:w-1/2 py-4 px-5 rounded-2xl font-bold text-base text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2.5 cursor-pointer transition-all active:scale-[0.99] disabled:opacity-50"
         >
-          <Disc className="w-4 h-4 animate-spin-slow" />
+          <Disc className="w-5 h-5 animate-spin-slow" />
           Girar Roleta Animada
         </button>
       </div>
