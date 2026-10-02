@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Aluno, ParIncompativel } from '../types';
+import { StudentCombobox } from './StudentCombobox';
 import {
   X,
   UserX,
@@ -30,8 +31,6 @@ export const IncompatibilitiesModal: React.FC<IncompatibilitiesModalProps> = ({
   const [erro, setErro] = useState<string | null>(null);
 
   if (!isOpen) return null;
-
-  const alunosOrdenados = [...alunos].sort((a, b) => a.nome.localeCompare(b.nome));
 
   const handleAdicionar = (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,45 +122,31 @@ export const IncompatibilitiesModal: React.FC<IncompatibilitiesModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Primeiro Aluno:
-                </label>
-                <select
-                  value={aluno1Id}
-                  onChange={(e) => {
-                    setAluno1Id(e.target.value);
+                <StudentCombobox
+                  label="Primeiro Aluno:"
+                  alunos={alunos}
+                  alunoSelecionadoId={aluno1Id}
+                  onSelecionar={(id) => {
+                    setAluno1Id(id);
                     setErro(null);
                   }}
-                  className="w-full text-sm py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="">Selecione um aluno...</option>
-                  {alunosOrdenados.map((a) => (
-                    <option key={a.id} value={a.id} disabled={a.id === aluno2Id}>
-                      {a.nome} {!a.presente ? '(Faltou)' : ''}
-                    </option>
-                  ))}
-                </select>
+                  desabilitarId={aluno2Id}
+                  placeholder="Buscar ou escolher aluno..."
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                  Não pode cair com:
-                </label>
-                <select
-                  value={aluno2Id}
-                  onChange={(e) => {
-                    setAluno2Id(e.target.value);
+                <StudentCombobox
+                  label="Não pode cair com:"
+                  alunos={alunos}
+                  alunoSelecionadoId={aluno2Id}
+                  onSelecionar={(id) => {
+                    setAluno2Id(id);
                     setErro(null);
                   }}
-                  className="w-full text-sm py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium focus:ring-2 focus:ring-indigo-500/20"
-                >
-                  <option value="">Selecione outro aluno...</option>
-                  {alunosOrdenados.map((a) => (
-                    <option key={a.id} value={a.id} disabled={a.id === aluno1Id}>
-                      {a.nome} {!a.presente ? '(Faltou)' : ''}
-                    </option>
-                  ))}
-                </select>
+                  desabilitarId={aluno1Id}
+                  placeholder="Buscar ou escolher outro aluno..."
+                />
               </div>
             </div>
 

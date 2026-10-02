@@ -110,166 +110,170 @@ export const StudentManager: React.FC<StudentManagerProps> = ({
   }, [alunos, busca, filtro]);
 
   return (
-    <div className="space-y-5">
-      {/* Barra de Filtros e Ações */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pt-1">
-        {/* Pílulas de filtro com contadores */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm scrollbar-none">
-          <button
-            type="button"
-            onClick={() => setFiltro('todos')}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer ${
-              filtro === 'todos'
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-300'
-            }`}
-          >
-            Todos ({stats.total})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setFiltro('presentes')}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-              filtro === 'presentes'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            Presentes ({stats.presentes})
-          </button>
-
-          {stats.faltantes > 0 && (
-            <button
-              type="button"
-              onClick={() => setFiltro('faltantes')}
-              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-                filtro === 'faltantes'
-                  ? 'bg-red-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-50/50'
-              }`}
-            >
-              <span className="w-2 h-2 rounded-full bg-red-500" />
-              Faltaram ({stats.faltantes})
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setFiltro('itamoji')}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-              filtro === 'itamoji'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-amber-500" />
-            Itamoji ({stats.itamoji})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setFiltro('meninas')}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-              filtro === 'meninas'
-                ? 'bg-pink-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-pink-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-pink-400" />
-            Meninas ({stats.meninas})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setFiltro('meninos')}
-            className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
-              filtro === 'meninos'
-                ? 'bg-sky-600 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-300'
-            }`}
-          >
-            <span className="w-2 h-2 rounded-full bg-sky-400" />
-            Meninos ({stats.meninos})
-          </button>
-        </div>
-
-        {/* Busca e Ações Rápidas */}
-        <div className="flex items-center gap-2.5">
-          <div className="relative flex-1 md:w-64">
+    <div className="space-y-4">
+      {/* Barra de Busca, Ações e Filtros */}
+      <div className="space-y-3 pt-1">
+        {/* Linha 1: Busca e Ações Rápidas */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="relative flex-1 sm:max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
-              placeholder="Buscar aluno..."
-              className="w-full pl-9 pr-3.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
+              placeholder="Buscar aluno por nome ou cidade..."
+              className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-hidden focus:ring-2 focus:ring-indigo-500/30"
             />
           </div>
 
-          {stats.faltantes > 0 && (
+          <div className="flex items-center flex-wrap gap-2">
+            {stats.faltantes > 0 && (
+              <button
+                type="button"
+                onClick={handleMarcarTodosPresentes}
+                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 hover:border-emerald-300 transition-colors text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer shrink-0"
+                title="Restaurar presença de todos"
+              >
+                <CheckCheck className="w-4 h-4 text-emerald-500" />
+                <span>Todos Presentes</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={handleMarcarTodosPresentes}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 hover:border-emerald-300 transition-colors text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer"
-              title="Restaurar presença de todos"
+              onClick={() => {
+                setAlunoEditando(null);
+                setModalAlunoAberto(true);
+              }}
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm shrink-0"
             >
-              <CheckCheck className="w-4 h-4 text-emerald-500" />
-              <span className="hidden sm:inline">Todos Presentes</span>
+              <UserPlus className="w-4 h-4" />
+              <span>Adicionar</span>
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => {
-              setAlunoEditando(null);
-              setModalAlunoAberto(true);
-            }}
-            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
-          >
-            <UserPlus className="w-4 h-4" />
-            <span>Adicionar</span>
-          </button>
+            {onAbrirIncompativeis && (
+              <button
+                type="button"
+                onClick={onAbrirIncompativeis}
+                className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 cursor-pointer shrink-0 ${
+                  totalParesIncompativeis > 0
+                    ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300'
+                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+                }`}
+                title="Configurar alunos que não podem sentar juntos"
+              >
+                <UserX className="w-4 h-4 text-red-500" />
+                <span className="hidden sm:inline">Não Sentar Juntos</span>
+                {totalParesIncompativeis > 0 && (
+                  <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-red-600 text-white">
+                    {totalParesIncompativeis}
+                  </span>
+                )}
+              </button>
+            )}
 
-          {onAbrirIncompativeis && (
             <button
               type="button"
-              onClick={onAbrirIncompativeis}
-              className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 cursor-pointer ${
-                totalParesIncompativeis > 0
-                  ? 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300'
-                  : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'
+              onClick={() => setModalImportAberto(true)}
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs shrink-0"
+              title="Importar lista colada"
+            >
+              <FileText className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleRestaurarPadrao}
+              className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs shrink-0"
+              title="Restaurar lista original da turma"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Linha 2: Trilhas de Filtros com Scroll Minimalista Horizontal */}
+        <div className="w-full overflow-x-auto pb-2.5 pt-0.5 scrollbar-minimal min-w-0">
+          <div className="flex items-center gap-2 text-sm min-w-max">
+            <button
+              type="button"
+              onClick={() => setFiltro('todos')}
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer shrink-0 ${
+                filtro === 'todos'
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-300'
               }`}
-              title="Configurar alunos que não podem sentar juntos"
             >
-              <UserX className="w-4 h-4 text-red-500" />
-              <span className="hidden sm:inline">Não Sentar Juntos</span>
-              {totalParesIncompativeis > 0 && (
-                <span className="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-red-600 text-white">
-                  {totalParesIncompativeis}
-                </span>
-              )}
+              Todos ({stats.total})
             </button>
-          )}
 
-          <button
-            type="button"
-            onClick={() => setModalImportAberto(true)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs"
-            title="Importar lista colada"
-          >
-            <FileText className="w-4 h-4" />
-          </button>
+            <button
+              type="button"
+              onClick={() => setFiltro('presentes')}
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                filtro === 'presentes'
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-emerald-300'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Presentes ({stats.presentes})
+            </button>
 
-          <button
-            type="button"
-            onClick={handleRestaurarPadrao}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors cursor-pointer shadow-xs"
-            title="Restaurar lista original da turma"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
+            {stats.faltantes > 0 && (
+              <button
+                type="button"
+                onClick={() => setFiltro('faltantes')}
+                className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                  filtro === 'faltantes'
+                    ? 'bg-red-600 text-white shadow-sm'
+                    : 'bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50 hover:bg-red-50/50'
+                }`}
+              >
+                <span className="w-2 h-2 rounded-full bg-red-500" />
+                Faltaram ({stats.faltantes})
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setFiltro('itamoji')}
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                filtro === 'itamoji'
+                  ? 'bg-amber-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-amber-300'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-amber-500" />
+              Itamoji ({stats.itamoji})
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFiltro('meninas')}
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                filtro === 'meninas'
+                  ? 'bg-pink-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-pink-300'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-pink-400" />
+              Meninas ({stats.meninas})
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFiltro('meninos')}
+              className={`px-3.5 py-2 rounded-xl font-semibold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${
+                filtro === 'meninos'
+                  ? 'bg-sky-600 text-white shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-300'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-sky-400" />
+              Meninos ({stats.meninos})
+            </button>
+          </div>
         </div>
       </div>
 
