@@ -44,6 +44,11 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+    canvas.width = tamanho * dpr;
+    canvas.height = tamanho * dpr;
+    ctx.scale(dpr, dpr);
+
     const centroX = tamanho / 2;
     const centroY = tamanho / 2;
     const raio = tamanho / 2 - 14;
@@ -55,7 +60,7 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.arc(centroX, centroY, raio, 0, 2 * Math.PI);
       ctx.fillStyle = '#e2e8f0';
       ctx.fill();
-      ctx.font = 'bold 16px sans-serif';
+      ctx.font = 'bold 20px sans-serif';
       ctx.fillStyle = '#64748b';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -67,8 +72,8 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
 
     // Sombra do círculo da roleta
     ctx.save();
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.18)';
-    ctx.shadowBlur = 12;
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+    ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 6;
     ctx.beginPath();
     ctx.arc(centroX, centroY, raio, 0, 2 * Math.PI);
@@ -76,14 +81,49 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     ctx.fill();
     ctx.restore();
 
+    // Cálculo dinâmico do tamanho da fonte para máxima legibilidade de longe
+    let fontSize = 'bold 12px sans-serif';
+    let maxChars = 14;
+
+    if (tamanho >= 480) {
+      if (alunos.length <= 6) {
+        fontSize = 'bold 28px sans-serif';
+        maxChars = 20;
+      } else if (alunos.length <= 10) {
+        fontSize = 'bold 24px sans-serif';
+        maxChars = 19;
+      } else if (alunos.length <= 16) {
+        fontSize = 'bold 20px sans-serif';
+        maxChars = 18;
+      } else if (alunos.length <= 22) {
+        fontSize = 'bold 17px sans-serif';
+        maxChars = 16;
+      } else {
+        fontSize = 'bold 15px sans-serif';
+        maxChars = 15;
+      }
+    } else {
+      if (alunos.length <= 6) {
+        fontSize = 'bold 22px sans-serif';
+        maxChars = 17;
+      } else if (alunos.length <= 10) {
+        fontSize = 'bold 18px sans-serif';
+        maxChars = 16;
+      } else if (alunos.length <= 16) {
+        fontSize = 'bold 15px sans-serif';
+        maxChars = 15;
+      } else if (alunos.length <= 22) {
+        fontSize = 'bold 13px sans-serif';
+        maxChars = 13;
+      } else {
+        fontSize = 'bold 12px sans-serif';
+        maxChars = 12;
+      }
+    }
+
+    const paddingBorda = tamanho >= 480 ? 20 : 15;
+
     // Desenha as fatias
-    const fontSize = tamanho >= 480
-      ? (alunos.length > 20 ? 'bold 13px sans-serif' : alunos.length > 12 ? 'bold 15px sans-serif' : 'bold 17px sans-serif')
-      : (alunos.length > 20 ? 'bold 10px sans-serif' : 'bold 12px sans-serif');
-
-    const maxChars = tamanho >= 480 ? 18 : 13;
-    const paddingBorda = tamanho >= 480 ? 22 : 16;
-
     alunos.forEach((aluno, i) => {
       const inicioFatia = anguloAtual + i * anguloPorFatia;
       const fimFatia = inicioFatia + anguloPorFatia;
@@ -108,6 +148,12 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
       ctx.fillStyle = '#ffffff';
       ctx.font = fontSize;
 
+      // Sombra nítida para alta legibilidade de longe no projetor
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+      ctx.shadowBlur = 4;
+      ctx.shadowOffsetX = 1;
+      ctx.shadowOffsetY = 1;
+
       let nomeExibido = aluno.nome;
       if (nomeExibido.length > maxChars) {
         nomeExibido = nomeExibido.substring(0, maxChars - 2) + '...';
@@ -117,8 +163,8 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
     });
 
     // Círculo central decorativo
-    const raioCentroMaior = tamanho >= 480 ? 38 : 28;
-    const raioCentroMenor = tamanho >= 480 ? 14 : 10;
+    const raioCentroMaior = tamanho >= 480 ? 40 : 28;
+    const raioCentroMenor = tamanho >= 480 ? 15 : 10;
 
     ctx.beginPath();
     ctx.arc(centroX, centroY, raioCentroMaior, 0, 2 * Math.PI);
@@ -229,9 +275,8 @@ export const RouletteWheel: React.FC<RouletteWheelProps> = ({
 
       <canvas
         ref={canvasRef}
-        width={tamanho}
-        height={tamanho}
-        className="rounded-full shadow-xl transition-all"
+        style={{ width: `${tamanho}px`, height: `${tamanho}px` }}
+        className="rounded-full shadow-2xl transition-all"
       />
     </div>
   );

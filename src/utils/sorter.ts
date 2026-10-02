@@ -1,4 +1,4 @@
-import type { Aluno, ConfiguracaoSorteio, Grupo, SorteioResultado, OrdemRoleta } from '../types';
+import type { Aluno, ConfiguracaoSorteio, Grupo, SorteioResultado, OrdemRoleta, ParIncompativel } from '../types';
 
 /**
  * Embaralha um array usando o algoritmo Fisher-Yates
@@ -10,6 +10,43 @@ export function embaralhar<T>(array: T[]): T[] {
     [copia[i], copia[j]] = [copia[j], copia[i]];
   }
   return copia;
+}
+
+export function saoIncompativeis(
+  id1: string,
+  id2: string,
+  pares: ParIncompativel[]
+): boolean {
+  if (!pares || pares.length === 0 || id1 === id2) return false;
+  return pares.some(
+    (p) =>
+      (p.alunoId1 === id1 && p.alunoId2 === id2) ||
+      (p.alunoId1 === id2 && p.alunoId2 === id1)
+  );
+}
+
+export function contarConflitosNoGrupo(
+  grupo: Grupo,
+  pares: ParIncompativel[]
+): number {
+  if (!pares || pares.length === 0 || grupo.alunos.length < 2) return 0;
+  let conflitos = 0;
+  for (let i = 0; i < grupo.alunos.length; i++) {
+    for (let j = i + 1; j < grupo.alunos.length; j++) {
+      if (saoIncompativeis(grupo.alunos[i].id, grupo.alunos[j].id, pares)) {
+        conflitos++;
+      }
+    }
+  }
+  return conflitos;
+}
+
+export function contarTotalConflitos(
+  grupos: Grupo[],
+  pares: ParIncompativel[]
+): number {
+  if (!pares || pares.length === 0) return 0;
+  return grupos.reduce((acc, g) => acc + contarConflitosNoGrupo(g, pares), 0);
 }
 
 export interface PassoRoleta {
@@ -125,34 +162,14 @@ export function calcularDistribuicaoGrupos(
   };
 }
 
-/**
- * Motor principal de sorteio de grupos com suporte a regras de negócio
- */
-export function sortearGrupos(
-  todosAlunos: Aluno[],
-  config: ConfiguracaoSorteio
-): SorteioResultado {
-  const presentes = todosAlunos.filter((a) => a.presente);
-
-  if (presentes.length === 0) {
-    return {
-      grupos: [],
-      alunosNaoAlocados: [],
-      dataHora: new Date().toLocaleString('pt-BR'),
-    };
-  }
-
-  const dist = calcularDistribuicaoGrupos(presentes.length, config);
+function gerarTentativaSorteio(
+  presentes: Aluno[],
+  config: ConfiguracaoSorteio,
+  capacidades: number[],
+  dist: InfoDistribuicao
+): Grupo[] {
   const numGrupos = dist.numGrupos;
-
   const base = Math.floor(presentes.length / numGrupos);
-  const resto = presentes.length % numGrupos;
-
-  // Define a capacidade exata de cada grupo para garantir que nenhum aluno fique sozinho
-  // Os primeiros 'resto' grupos recebem 'base + 1' (ex: o trio em duplas ímpares)
-  const capacidades: number[] = Array.from({ length: numGrupos }, (_, i) =>
-    i < resto ? base + 1 : base
-  );
 
   // Inicializa a lista de grupos
   const grupos: Grupo[] = Array.from({ length: numGrupos }, (_, i) => {
@@ -163,7 +180,7 @@ export function sortearGrupos(
     if (dist.temTrioExtra && cap === 3) {
       nomePadrao = `Grupo ${i + 1} (Trio)`;
       destaqueBadge = 'Trio';
-    } else if (cap === 2 && numGrupos > 1 && (dist.duplas > 0)) {
+    } else if (cap === 2 && numGrupos > 1 && dist.duplas > 0) {
       nomePadrao = `Dupla ${i + 1}`;
     }
 
@@ -188,7 +205,10 @@ export function sortearGrupos(
       grupos[grupoIdx].destaque = 'Itamoji';
 
       for (const itamojense of alunosItamoji) {
-        if (grupos[grupoIdx].alunos.length >= capacidades[grupoIdx] && grupoIdx < grupos.length - 1) {
+        if (
+          grupos[grupoIdx].alunos.length >= capacidades[grupoIdx] &&
+          grupoIdx < grupos.length - 1
+        ) {
           grupoIdx++;
           grupos[grupoIdx].nome = `Grupo Itamoji ${grupoIdx + 1}`;
           grupos[grupoIdx].destaque = 'Itamoji';
@@ -211,7 +231,10 @@ export function sortearGrupos(
       grupos[grupoIdx].destaque = 'Meninas';
 
       for (const menina of meninas) {
-        if (grupos[grupoIdx].alunos.length >= capacidades[grupoIdx] && grupoIdx < grupos.length - 1) {
+        if (
+          grupos[grupoIdx].alunos.length >= capacidades[grupoIdx] &&
+          grupoIdx < grupos.length - 1
+        ) {
           grupoIdx++;
           grupos[grupoIdx].nome = `Grupo das Meninas ${grupoIdx + 1}`;
           grupos[grupoIdx].destaque = 'Meninas';
@@ -222,7 +245,9 @@ export function sortearGrupos(
   }
 
   // REGRA 3: Modo Duplas com restrição de gênero
-  const eDuplas = base === 2 || (config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2);
+  const eDuplas =
+    base === 2 ||
+    (config.modoDivisao === 'por_tamanho_grupo' && config.tamanhoGrupo === 2);
 
   if (eDuplas && config.regrasDuplas === 'mesmo_genero') {
     const meninos = pool.filter((a) => a.genero === 'menino');
@@ -270,7 +295,7 @@ export function sortearGrupos(
     pool = [];
   }
 
-  // Se por alguma regra sobraram alunos, distribui nos grupos com menos integrantes
+  // Se sobrou algum aluno, distribui nos grupos com menos integrantes
   if (pool.length > 0) {
     for (const sobrou of pool) {
       const ordenados = grupos
@@ -280,10 +305,176 @@ export function sortearGrupos(
     }
   }
 
-  const gruposFinais = grupos.filter((g) => g.alunos.length > 0);
+  return grupos;
+}
+
+/**
+ * Tenta resolver conflitos de incompatibilidade trocando alunos entre grupos
+ */
+function resolverConflitosComTrocas(
+  grupos: Grupo[],
+  pares: ParIncompativel[],
+  config: ConfiguracaoSorteio
+): void {
+  const eDuplasComRestricao =
+    grupos[0]?.alunos.length === 2 &&
+    (config.regrasDuplas === 'mesmo_genero' || config.regrasDuplas === 'generos_opostos');
+
+  for (let iter = 0; iter < 30; iter++) {
+    let houveTroca = false;
+
+    for (let g1Idx = 0; g1Idx < grupos.length; g1Idx++) {
+      const g1 = grupos[g1Idx];
+      if (contarConflitosNoGrupo(g1, pares) === 0) continue;
+
+      for (let i = 0; i < g1.alunos.length; i++) {
+        for (let j = i + 1; j < g1.alunos.length; j++) {
+          const a1 = g1.alunos[i];
+          const a2 = g1.alunos[j];
+
+          if (saoIncompativeis(a1.id, a2.id, pares)) {
+            // Tenta trocar a2 com aluno c de outro grupo g2
+            for (let g2Idx = 0; g2Idx < grupos.length; g2Idx++) {
+              if (g2Idx === g1Idx) continue;
+              const g2 = grupos[g2Idx];
+
+              if (config.isolarMeninas && g2.destaque === 'Meninas' && a2.genero !== 'menina') {
+                continue;
+              }
+              if (
+                config.isolarItamoji &&
+                g2.destaque === 'Itamoji' &&
+                a2.cidade.toLowerCase() !== 'itamoji'
+              ) {
+                continue;
+              }
+
+              for (let k = 0; k < g2.alunos.length; k++) {
+                const c = g2.alunos[k];
+
+                if (eDuplasComRestricao && c.genero !== a2.genero) {
+                  continue;
+                }
+                if (config.isolarMeninas && g1.destaque === 'Meninas' && c.genero !== 'menina') {
+                  continue;
+                }
+                if (
+                  config.isolarItamoji &&
+                  g1.destaque === 'Itamoji' &&
+                  c.cidade.toLowerCase() !== 'itamoji'
+                ) {
+                  continue;
+                }
+
+                // Verifica se colocar a2 em g2 cria conflito
+                const g2SemC = g2.alunos.filter((_, idx) => idx !== k);
+                const a2TemConflitoEmG2 = g2SemC.some((m) =>
+                  saoIncompativeis(a2.id, m.id, pares)
+                );
+                if (a2TemConflitoEmG2) continue;
+
+                // Verifica se colocar c em g1 cria conflito
+                const g1SemA2 = g1.alunos.filter((_, idx) => idx !== j);
+                const cTemConflitoEmG1 = g1SemA2.some((m) =>
+                  saoIncompativeis(c.id, m.id, pares)
+                );
+                if (cTemConflitoEmG1) continue;
+
+                // Troca válida!
+                g1.alunos[j] = c;
+                g2.alunos[k] = a2;
+                houveTroca = true;
+                break;
+              }
+              if (houveTroca) break;
+            }
+          }
+          if (houveTroca) break;
+        }
+        if (houveTroca) break;
+      }
+    }
+
+    if (!houveTroca) break;
+  }
+}
+
+/**
+ * Motor principal de sorteio de grupos com suporte a regras de negócio
+ * e restrição estrita de pessoas que NÃO podem sentar juntas
+ */
+export function sortearGrupos(
+  todosAlunos: Aluno[],
+  config: ConfiguracaoSorteio
+): SorteioResultado {
+  const presentes = todosAlunos.filter((a) => a.presente);
+
+  if (presentes.length === 0) {
+    return {
+      grupos: [],
+      alunosNaoAlocados: [],
+      dataHora: new Date().toLocaleString('pt-BR'),
+    };
+  }
+
+  const dist = calcularDistribuicaoGrupos(presentes.length, config);
+  const numGrupos = dist.numGrupos;
+
+  const base = Math.floor(presentes.length / numGrupos);
+  const resto = presentes.length % numGrupos;
+
+  const capacidades: number[] = Array.from({ length: numGrupos }, (_, i) =>
+    i < resto ? base + 1 : base
+  );
+
+  const pares = config.paresIncompativeis || [];
+
+  // Se não há regras de incompatibilidade ou apenas 1 grupo, sorteia direto
+  if (pares.length === 0 || numGrupos <= 1) {
+    const grupos = gerarTentativaSorteio(presentes, config, capacidades, dist);
+    return {
+      grupos: grupos.filter((g) => g.alunos.length > 0),
+      alunosNaoAlocados: [],
+      dataHora: new Date().toLocaleString('pt-BR'),
+    };
+  }
+
+  // Tenta até 200 vezes encontrar uma combinação 100% sem conflito
+  let melhorResultado: Grupo[] = [];
+  let menorConflito = Infinity;
+
+  for (let tentativa = 0; tentativa < 200; tentativa++) {
+    const gruposTentativa = gerarTentativaSorteio(presentes, config, capacidades, dist);
+    let conflitos = contarTotalConflitos(gruposTentativa, pares);
+
+    if (conflitos === 0) {
+      return {
+        grupos: gruposTentativa.filter((g) => g.alunos.length > 0),
+        alunosNaoAlocados: [],
+        dataHora: new Date().toLocaleString('pt-BR'),
+      };
+    }
+
+    // Tentar consertar com trocas locais
+    resolverConflitosComTrocas(gruposTentativa, pares, config);
+    conflitos = contarTotalConflitos(gruposTentativa, pares);
+
+    if (conflitos === 0) {
+      return {
+        grupos: gruposTentativa.filter((g) => g.alunos.length > 0),
+        alunosNaoAlocados: [],
+        dataHora: new Date().toLocaleString('pt-BR'),
+      };
+    }
+
+    if (conflitos < menorConflito) {
+      menorConflito = conflitos;
+      melhorResultado = gruposTentativa;
+    }
+  }
 
   return {
-    grupos: gruposFinais,
+    grupos: melhorResultado.filter((g) => g.alunos.length > 0),
     alunosNaoAlocados: [],
     dataHora: new Date().toLocaleString('pt-BR'),
   };

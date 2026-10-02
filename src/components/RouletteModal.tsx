@@ -56,6 +56,16 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
   const autoPlayRef = useRef(false);
   autoPlayRef.current = autoPlay;
 
+  const [alturaJanela, setAlturaJanela] = useState(
+    typeof window !== 'undefined' ? window.innerHeight : 800
+  );
+
+  useEffect(() => {
+    const handleResize = () => setAlturaJanela(window.innerHeight);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   // Sincronizar estado de fullscreen caso o usuário aperte ESC pelo navegador
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -209,10 +219,12 @@ export const RouletteModal: React.FC<RouletteModalProps> = ({
 
   // Cálculo do tamanho da roleta: muito maior no modo tela cheia para projetor
   const tamanhoRoleta = isTelaCheia
-    ? typeof window !== 'undefined' && window.innerHeight < 780
-      ? 440
-      : 530
-    : 340;
+    ? alturaJanela < 720
+      ? 430
+      : alturaJanela < 840
+      ? 510
+      : 570
+    : 350;
 
   return (
     <div

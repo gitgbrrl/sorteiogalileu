@@ -20,6 +20,12 @@ export type OrdemRoleta = 'grupo_a_grupo' | 'rodizio';
 
 export type VelocidadeRoleta = 'rapida' | 'normal' | 'lenta';
 
+export interface ParIncompativel {
+  id: string;
+  alunoId1: string;
+  alunoId2: string;
+}
+
 export interface ConfiguracaoSorteio {
   modoDivisao: ModoDivisao;
   qtdGrupos: number;
@@ -31,6 +37,7 @@ export interface ConfiguracaoSorteio {
   ordemRoleta: OrdemRoleta;
   evitarAlunoSozinho: boolean; // Se for ímpar ou sobrar 1 aluno, transforma automaticamente em trio (ex: 6 duplas e 1 trio)
   velocidadeRoleta: VelocidadeRoleta;
+  paresIncompativeis: ParIncompativel[];
 }
 
 export interface Grupo {

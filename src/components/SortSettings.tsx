@@ -10,6 +10,7 @@ import {
   Minus,
   Plus,
   CheckCircle2,
+  UserX,
 } from 'lucide-react';
 import { calcularDistribuicaoGrupos } from '../utils/sorter';
 
@@ -19,6 +20,7 @@ interface SortSettingsProps {
   totalPresentes: number;
   onSortearInstantaneo: () => void;
   onAbrirRoleta: () => void;
+  onAbrirIncompativeis?: () => void;
 }
 
 export const SortSettings: React.FC<SortSettingsProps> = ({
@@ -27,6 +29,7 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
   totalPresentes,
   onSortearInstantaneo,
   onAbrirRoleta,
+  onAbrirIncompativeis,
 }) => {
   const handleChange = <K extends keyof ConfiguracaoSorteio>(
     chave: K,
@@ -253,6 +256,47 @@ export const SortSettings: React.FC<SortSettingsProps> = ({
               }`}
             />
           </div>
+        </div>
+
+        {/* Ferramenta para Separar Alunos (Não sentar juntos) */}
+        <div
+          onClick={onAbrirIncompativeis}
+          className="p-4 rounded-2xl border-2 border-red-200 dark:border-red-900/40 bg-red-50/40 dark:bg-red-950/20 hover:border-red-300 dark:hover:border-red-800 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs"
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/60 text-red-600 dark:text-red-300 flex items-center justify-center shrink-0">
+              <UserX className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <span>🚫 Separar Alunos (Não sentar juntos)</span>
+                {config.paresIncompativeis && config.paresIncompativeis.length > 0 ? (
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-red-600 text-white shadow-2xs">
+                    {config.paresIncompativeis.length}{' '}
+                    {config.paresIncompativeis.length === 1 ? 'par ativo' : 'pares ativos'}
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                    Nenhum
+                  </span>
+                )}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                Alunos configurados aqui <strong>nunca cairão no mesmo grupo ou dupla</strong>.
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onAbrirIncompativeis?.();
+            }}
+            className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors shadow-2xs cursor-pointer self-start sm:self-auto shrink-0"
+          >
+            Configurar Pares →
+          </button>
         </div>
 
         {/* Regras Especiais em Switches */}

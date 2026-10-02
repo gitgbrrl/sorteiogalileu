@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import type { Aluno, ConfiguracaoSorteio, Grupo } from './types';
+import type { Aluno, ConfiguracaoSorteio, Grupo, ParIncompativel } from './types';
 import {
   carregarAlunos,
   salvarAlunos,
@@ -16,6 +16,7 @@ import { SortSettings } from './components/SortSettings';
 import { ResultsView } from './components/ResultsView';
 import { RouletteModal } from './components/RouletteModal';
 import { SettingsModal } from './components/SettingsModal';
+import { IncompatibilitiesModal } from './components/IncompatibilitiesModal';
 import confetti from 'canvas-confetti';
 
 export function App() {
@@ -31,6 +32,7 @@ export function App() {
   const [passosRoleta, setPassosRoleta] = useState<ReturnType<typeof gerarSequenciaRoleta>>([]);
   const [gruposPreRoleta, setGruposPreRoleta] = useState<Grupo[]>([]);
   const [modalConfigAberto, setModalConfigAberto] = useState(false);
+  const [modalIncompativeisAberto, setModalIncompativeisAberto] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -50,6 +52,13 @@ export function App() {
   const handleAtualizarConfig = (novaConfig: ConfiguracaoSorteio) => {
     setConfig(novaConfig);
     salvarConfiguracao(novaConfig);
+  };
+
+  const handleAtualizarParesIncompativeis = (novosPares: ParIncompativel[]) => {
+    handleAtualizarConfig({
+      ...config,
+      paresIncompativeis: novosPares,
+    });
   };
 
   const handleMudarTema = (novoTema: 'light' | 'dark') => {
@@ -135,6 +144,8 @@ export function App() {
             <StudentManager
               alunos={alunos}
               onAtualizarAlunos={handleAtualizarAlunos}
+              totalParesIncompativeis={config.paresIncompativeis?.length || 0}
+              onAbrirIncompativeis={() => setModalIncompativeisAberto(true)}
             />
           </div>
         )}
@@ -147,6 +158,7 @@ export function App() {
               totalPresentes={alunosPresentes.length}
               onSortearInstantaneo={handleSortearInstantaneo}
               onAbrirRoleta={handleAbrirRoleta}
+              onAbrirIncompativeis={() => setModalIncompativeisAberto(true)}
             />
 
             {grupos.length > 0 && (
@@ -199,6 +211,14 @@ export function App() {
           handleAtualizarConfig({ ...config, velocidadeRoleta: velocidade })
         }
         onRestaurarConfiguracoes={handleRestaurarConfiguracoes}
+      />
+
+      <IncompatibilitiesModal
+        isOpen={modalIncompativeisAberto}
+        onClose={() => setModalIncompativeisAberto(false)}
+        alunos={alunos}
+        pares={config.paresIncompativeis || []}
+        onAtualizarPares={handleAtualizarParesIncompativeis}
       />
     </div>
   );

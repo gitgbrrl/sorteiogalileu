@@ -16,6 +16,7 @@ export const CONFIG_PADRAO: ConfiguracaoSorteio = {
   ordemRoleta: 'rodizio',
   evitarAlunoSozinho: true,
   velocidadeRoleta: 'normal',
+  paresIncompativeis: [],
 };
 
 export function carregarAlunos(): Aluno[] {
@@ -46,7 +47,13 @@ export function carregarConfiguracao(): ConfiguracaoSorteio {
     const salvo = localStorage.getItem(CONFIG_KEY);
     if (!salvo) return CONFIG_PADRAO;
     const parsed = JSON.parse(salvo);
-    return { ...CONFIG_PADRAO, ...parsed };
+    return {
+      ...CONFIG_PADRAO,
+      ...parsed,
+      paresIncompativeis: Array.isArray(parsed.paresIncompativeis)
+        ? parsed.paresIncompativeis
+        : [],
+    };
   } catch (error) {
     console.error('Erro ao ler configuracao do localStorage:', error);
     return CONFIG_PADRAO;
